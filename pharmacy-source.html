@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Project Source | Kalkidan Mengistu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Source navigation">
+      <a class="logo" href="index.html#home">MyPortfolio</a>
+      <ul class="nav-links project-nav">
+        <li><a href="pharmacy-management-system.html">Project Page</a></li>
+        <li><a href="assets/projects/PharmacyManagmentSystem.zip" download>Download ZIP</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section source-section">
+      <div class="section-heading">
+        <p class="eyebrow">Project Source</p>
+        <h2>Pharmacy Management System files.</h2>
+      </div>
+
+      <div class="source-layout">
+        <article class="info-card">
+          <h3>How to Run</h3>
+          <ol class="run-list">
+            <li>Install JDK 21 and Maven 3.9 or newer.</li>
+            <li>Start MySQL Server.</li>
+            <li>Update database credentials in <code>src/main/resources/database.properties</code>.</li>
+            <li>Run <code>mvn clean javafx:run</code> from the project root.</li>
+          </ol>
+          <div class="project-links source-actions">
+            <a href="assets/projects/PharmacyManagmentSystem/Pharmacy/README.md">Open README</a>
+            <a href="assets/projects/PharmacyManagmentSystem/Pharmacy/pom.xml">Open pom.xml</a>
+          </div>
+        </article>
+
+        <article class="source-tree">
+          <h3>Folder Structure</h3>
+          <pre><code>Pharmacy/
+  pom.xml
+  README.md
+  src/
+    main/
+      java/
+        com/pharmacy/app/
+          PharmacyApplication.java
+          AuthView.java
+          DashboardShell.java
+          ReportExporter.java
+          db/
+          auth/
+          model/
+      resources/
+        database.properties
+        styles/app.css</code></pre>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Kalkidan Mengistu. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact">Contact</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

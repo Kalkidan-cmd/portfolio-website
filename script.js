@@ -5,17 +5,26 @@ const form = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 const year = document.getElementById("year");
 
-year.textContent = new Date().getFullYear();
+if (year) {
+  year.textContent = new Date().getFullYear();
+}
 
-menuToggle.addEventListener("click", () => {
-  const isOpen = navLinks.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+}
 
 navItems.forEach((link) => {
   link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+    if (navLinks) {
+      navLinks.classList.remove("open");
+    }
+
+    if (menuToggle) {
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
   });
 });
 
@@ -33,27 +42,29 @@ window.addEventListener("scroll", () => {
   });
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+if (form && formStatus) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-  const name = form.name.value.trim();
-  const email = form.email.value.trim();
-  const message = form.message.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const message = form.message.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  if (!name || !email || !message) {
-    formStatus.textContent = "Please fill in all fields.";
-    formStatus.style.color = "#b91c1c";
-    return;
-  }
+    if (!name || !email || !message) {
+      formStatus.textContent = "Please fill in all fields.";
+      formStatus.style.color = "#b91c1c";
+      return;
+    }
 
-  if (!emailPattern.test(email)) {
-    formStatus.textContent = "Please enter a valid email address.";
-    formStatus.style.color = "#b91c1c";
-    return;
-  }
+    if (!emailPattern.test(email)) {
+      formStatus.textContent = "Please enter a valid email address.";
+      formStatus.style.color = "#b91c1c";
+      return;
+    }
 
-  formStatus.textContent = "Thank you. Your message has been prepared successfully.";
-  formStatus.style.color = "#115e59";
-  form.reset();
-});
+    formStatus.textContent = "Thank you. Your message has been prepared successfully.";
+    formStatus.style.color = "#115e59";
+    form.reset();
+  });
+}
